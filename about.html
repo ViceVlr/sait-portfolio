@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>О себе — Рябинин Василий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f2f2f2;
+      --blue:#4668f6;
+      --shadow:0 14px 28px rgba(0,0,0,.16);
+      --soft-shadow:0 22px 34px rgba(0,0,0,.15);
+    }
+
+    *{ box-sizing:border-box; }
+
+    html, body{
+      margin:0;
+      background:var(--bg);
+      font-family:"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-width:1920px;
+    }
+
+    body{
+      display:flex;
+      justify-content:center;
+      overflow-x:hidden;
+    }
+
+    .page{
+      width:1920px;
+      padding:30px 76px 48px;
+    }
+
+    .nav{
+      width:1768px;
+      height:104px;
+      margin:0 auto 12px;
+      border-radius:52px;
+      background:var(--blue);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      padding:0 40px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .nav-links{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      align-items:center;
+      isolation:isolate;
+    }
+
+    .nav-pill{
+      position:absolute;
+      top:50%;
+      left:12.5%;
+      transform:translate(-50%, -50%);
+      width:256px;
+      height:58px;
+      border-radius:29px;
+      background:#fff;
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.10);
+      z-index:0;
+      pointer-events:none;
+      transition:left .34s ease;
+    }
+
+    .nav-link{
+      position:relative;
+      z-index:1;
+      height:58px;
+      justify-self:center;
+      min-width:220px;
+      padding:0 24px 2px;
+      border-radius:29px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      white-space:nowrap;
+      font-family:"Unbounded", sans-serif;
+      font-size:27px;
+      line-height:1;
+      font-weight:700;
+      color:#fff;
+      transition:filter .18s ease, transform .18s ease, color .18s ease;
+    }
+
+    .nav-link:hover{
+      filter:brightness(.97) saturate(.95);
+    }
+
+    .nav-link.active{
+      color:var(--blue);
+      background:transparent !important;
+      box-shadow:none !important;
+    }
+
+    .nav-link:active{
+      transform:translateY(1px);
+    }
+
+    .hero{
+      position:relative;
+      width:1768px;
+      height:2570px;
+      margin:0 auto 28px;
+    }
+
+    .hero-outline{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+      width:100%;
+      height:100%;
+      padding:112px 84px 90px 108px;
+    }
+
+    .title{
+      margin:26px 0 0 64px;
+      font-family:"Unbounded", sans-serif;
+      color:var(--blue);
+      font-size:84px;
+      line-height:1.04;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      text-transform:uppercase;
+    }
+
+    .left-col{
+      position:absolute;
+      left:98px;
+      top:510px;
+      width:790px;
+    }
+
+    .section{
+      margin-bottom:88px;
+    }
+
+    .section-title{
+      margin:0 0 34px;
+      font-size:46px;
+      line-height:1.14;
+      font-weight:500;
+      color:var(--blue);
+      letter-spacing:-0.02em;
+    }
+
+    .education{
+      max-width:770px;
+      font-size:35px;
+      line-height:1.32;
+      font-weight:500;
+      color:#111;
+      margin:0;
+    }
+
+    .skills, .interests{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:32px;
+    }
+
+    .skills li, .interests li{
+      position:relative;
+      padding-left:38px;
+      font-size:34px;
+      line-height:1.24;
+      font-weight:500;
+      color:#111;
+    }
+
+    .skills li::before, .interests li::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:13px;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:var(--blue);
+    }
+
+    .section-interests{
+      margin-top:260px;
+    }
+
+    .interests-title{
+      margin:26px 0 36px;
+      max-width:640px;
+      font-size:46px;
+      line-height:1.14;
+      font-weight:500;
+      color:var(--blue);
+      letter-spacing:-0.02em;
+    }
+
+    .portrait{
+      position:absolute;
+      right:136px;
+      top:472px;
+      width:648px;
+      height:816px;
+      object-fit:cover;
+      display:block;
+      border-radius:82px;
+      box-shadow:var(--soft-shadow);
+      filter:contrast(1.03) saturate(1.04);
+      background:transparent;
+    }
+
+    .quote-card{
+      position:absolute;
+      left:1038px;
+      top:1668px;
+      width:930px;
+      min-height:560px;
+      border-radius:78px;
+      background:var(--blue);
+      box-shadow:var(--shadow);
+      padding:112px 80px 70px;
+      color:#fff;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      text-align:left;
+    }
+
+    .quote-text{
+      margin:0 auto;
+      max-width:560px;
+      font-size:36px;
+      line-height:1.30;
+      font-weight:400;
+    }
+
+    .footer{
+      width:1768px;
+      height:228px;
+      margin:0 auto;
+      border-radius:72px;
+      background:var(--blue);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 64px;
+      color:#fff;
+    }
+
+    .contact-mail{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      min-width:780px;
+    }
+
+    .mail-icon-box{
+      width:66px;
+      height:66px;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .mail-text{
+      font-size:34px;
+      line-height:1;
+      font-weight:400;
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .socials{
+      display:flex;
+      align-items:center;
+      gap:54px;
+      padding-right:24px;
+    }
+
+    .social{
+      width:88px;
+      height:88px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .social.vk-box{ background:transparent; border-radius:0; color:inherit; }
+
+    .social-be{
+      font-size:64px;
+      line-height:1;
+      font-weight:700;
+      letter-spacing:-0.04em;
+      font-family:"Inter", sans-serif;
+    }
+
+
+    .mail-icon-img{
+      width:66px;
+      height:66px;
+      display:block;
+    }
+
+    .social-icon-img{
+      display:block;
+      object-fit:contain;
+    }
+
+    .tg-icon{
+      width:62px;
+      height:62px;
+    }
+
+    .vk-icon{
+      width:62px;
+      height:62px;
+    }
+
+    .be-icon{
+      width:64px;
+      height:64px;
+    }
+
+  
+    .scroll-top{
+      position:fixed;
+      right:34px;
+      bottom:34px;
+      width:64px;
+      height:64px;
+      border:none;
+      border-radius:32px;
+      background:linear-gradient(180deg, #5a78ff 0%, #4668f6 100%);
+      color:#fff;
+      box-shadow:0 14px 24px rgba(70,104,246,.28);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      z-index:999;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+
+    .scroll-top:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 30px rgba(70,104,246,.34);
+    }
+
+    .scroll-top:active{
+      transform:translateY(1px) scale(.985);
+    }
+
+    .scroll-top svg{
+      width:30px;
+      height:30px;
+      display:block;
+    }
+
+  
+    body{
+      opacity:1;
+      transition:opacity .24s ease, transform .24s ease;
+    }
+
+    body.page-enter{
+      opacity:0;
+      transform:translateY(8px);
+    }
+
+    body.page-leave{
+      opacity:0;
+      transform:translateY(-6px);
+      pointer-events:none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav" data-nav="about">
+      <nav class="nav-links">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a class="nav-link" data-nav="home" href="index.html">Главная</a>
+        <a class="nav-link active" data-nav="about" href="about.html">О себе</a>
+        <a class="nav-link" data-nav="portfolio" href="project1.html">Портфолио</a>
+        <a class="nav-link" data-nav="contact" href="contact.html">Контакты</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <svg class="hero-outline" viewBox="0 0 1768 2570" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M 108 24
+             H 1658
+             Q 1730 24 1730 96
+             V 330
+             Q 1730 402 1658 402
+             H 1028
+             C 930 402 866 468 866 566
+             V 1238
+             C 866 1336 930 1400 1028 1400
+             H 1660
+             Q 1730 1400 1730 1470
+             V 1520
+             Q 1730 1590 1660 1590
+             H 1032
+             C 934 1590 870 1654 870 1752
+             V 2140
+             C 870 2238 934 2302 1032 2302
+             H 1646
+             Q 1720 2302 1720 2376
+             V 2460
+             Q 1720 2532 1648 2532
+             H 110
+             Q 34 2532 34 2456
+             V 100
+             Q 34 24 110 24
+             Z"
+          fill="none"
+          stroke="#4668F6"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="hero-content">
+        <h1 class="title">ОБО МНЕ</h1>
+
+        <section class="left-col">
+          <div class="section">
+            <h2 class="section-title">Образование</h2>
+            <p class="education">
+              Бакалавр, Санкт-Петербургский государственный университет
+              промышленных технологий и дизайна
+            </p>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Навыки</h2>
+            <ul class="skills">
+              <li>UI/UX дизайн</li>
+              <li>Motion-дизайн</li>
+              <li>3D</li>
+            </ul>
+          </div>
+
+          <div class="section section-interests">
+            <h2 class="interests-title">Профессиональные интересы</h2>
+            <ul class="interests">
+              <li>Создание интерактивных сайтов</li>
+              <li>Анимация и 3D графика</li>
+              <li>Дизайн интерфейсов</li>
+            </ul>
+          </div>
+        </section>
+
+        <img class="portrait" src="profile.png" alt="Портрет Василия Рябинина">
+
+        <section class="quote-card">
+          <p class="quote-text">
+            Я Василий Рябинин, начинающий дизайнер. Общительная и
+            коммуникационная личность. Всегда рад хорошей команде и
+            готов покорять новые высоты
+          </p>
+        </section>
+      </div>
+    </main>
+
+        <footer class="footer" id="contacts">
+      <div class="contact-mail">
+        <div class="mail-icon-box" aria-hidden="true">
+          <img class="mail-icon-img" src="icon_mail.png" alt="">
+        </div>
+        <a class="mail-text" href="mailto:likestint@gmail.com">likestint@gmail.com</a>
+      </div>
+
+      <div class="socials">
+        <a class="social" href="#" aria-label="Telegram">
+          <img class="social-icon-img tg-icon" src="icon_telegram.png" alt="">
+        </a>
+
+        <a class="social" href="#" aria-label="VK">
+          <img class="social-icon-img vk-icon" src="icon_vk.png" alt="">
+        </a>
+
+        <a class="social" href="#" aria-label="Behance">
+          <img class="social-icon-img be-icon" src="icon_behance.png" alt="">
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="scroll-top" type="button" aria-label="Наверх" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 48V16M32 16L18 30M32 16L46 30" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+
+  <script>
+    (function(){
+      const nav = document.querySelector('.nav');
+      const pill = document.querySelector('.nav-pill');
+      const links = Array.from(document.querySelectorAll('.nav-link[data-nav]'));
+      const centers = { home:'12.5%', about:'37.5%', portfolio:'62.5%', contact:'87.5%' };
+      const current = nav ? nav.dataset.nav : null;
+      const active = current && centers[current] ? centers[current] : '12.5%';
+      const prev = sessionStorage.getItem('site-prev-nav');
+      const prevPos = prev && centers[prev] ? centers[prev] : active;
+      const shouldAnimatePill = prev && prev !== current;
+
+      if(pill){
+        if(shouldAnimatePill){
+          pill.style.left = prevPos;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => { pill.style.left = active; });
+          });
+        } else {
+          pill.style.left = active;
+        }
+      }
+
+      document.body.classList.add('page-enter');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => document.body.classList.remove('page-enter'));
+      });
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          sessionStorage.setItem('site-prev-nav', link.dataset.nav || '');
+        });
+      });
+
+      const pageLinks = Array.from(document.querySelectorAll('a[href]')).filter(link => {
+        const href = link.getAttribute('href');
+        return href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:');
+      });
+
+      pageLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if(link.target && link.target !== '_self') return;
+          const href = link.getAttribute('href');
+          if(!href) return;
+          e.preventDefault();
+          document.body.classList.add('page-leave');
+          setTimeout(() => { window.location.href = href; }, 170);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
